@@ -19,10 +19,13 @@ $action = ($loginType == 'admin')
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        async defer>
-    </script>
+    <?php if (!empty($siteKey)): ?>
+        <script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            async
+            defer>
+        </script>
+    <?php endif; ?>
 
 </head>
 

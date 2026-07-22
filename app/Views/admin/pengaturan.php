@@ -40,6 +40,42 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
+            <div class="md:col-span-2">
+
+                <h2 class="text-lg font-semibold text-slate-800 mb-3">
+                    Captcha
+                </h2>
+
+                <div class="flex gap-6">
+
+                    <label class="flex items-center gap-2">
+
+                        <input
+                            type="radio"
+                            name="captcha_status"
+                            value="Aktif"
+                            <?= ($pengaturan['captcha_status'] ?? 'Aktif') == 'Aktif' ? 'checked' : '' ?>>
+
+                        Aktif
+
+                    </label>
+
+                    <label class="flex items-center gap-2">
+
+                        <input
+                            type="radio"
+                            name="captcha_status"
+                            value="Nonaktif"
+                            <?= ($pengaturan['captcha_status'] ?? '') == 'Nonaktif' ? 'checked' : '' ?>>
+
+                        Nonaktif
+
+                    </label>
+
+                </div>
+
+            </div>
+
 
             <div>
 
@@ -70,6 +106,42 @@
                     value="<?= $pengaturan['captcha_secret_key'] ?? '' ?>"
                     class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-[#243B6B]">
 
+
+            </div>
+
+            <div class="md:col-span-2 mt-4">
+
+                <h2 class="text-lg font-semibold text-slate-800 mb-3">
+                    WhatsApp (Wablas)
+                </h2>
+
+                <div class="flex gap-6">
+
+                    <label class="flex items-center gap-2">
+
+                        <input
+                            type="radio"
+                            name="wablas_status"
+                            value="Aktif"
+                            <?= ($pengaturan['wablas_status'] ?? 'Aktif') == 'Aktif' ? 'checked' : '' ?>>
+
+                        Aktif
+
+                    </label>
+
+                    <label class="flex items-center gap-2">
+
+                        <input
+                            type="radio"
+                            name="wablas_status"
+                            value="Nonaktif"
+                            <?= ($pengaturan['wablas_status'] ?? '') == 'Nonaktif' ? 'checked' : '' ?>>
+
+                        Nonaktif
+
+                    </label>
+
+                </div>
 
             </div>
 

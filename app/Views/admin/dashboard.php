@@ -12,37 +12,45 @@
 
 <?= $this->section('content'); ?>
 
-<h1 class="text-3xl font-bold mb-6">
+<h1 class="text-2xl md:text-3xl font-bold mb-6">
     Dashboard Admin
 </h1>
 
 
-<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
 
-    <div class="bg-white p-6 rounded-xl shadow">
-        <h3 class="text-gray-500">Total Pendaftar</h3>
-        <p class="text-3xl font-bold mt-2">
+    <div class="bg-white p-4 md:p-6 rounded-xl shadow">
+        <h3 class="text-xs md:text-sm text-gray-500 uppercase tracking-wide">
+            Total Pendaftar
+        </h3>
+        <p class="text-2xl md:text-3xl md:text-4xl font-bold mt-3">
             <?= $total; ?>
         </p>
     </div>
 
-    <div class="bg-yellow-100 p-6 rounded-xl shadow">
-        <h3 class="text-yellow-700">Diproses</h3>
-        <p class="text-3xl font-bold mt-2">
+    <div class="bg-yellow-100 p-4 md:p-6 rounded-xl shadow">
+        <h3 class="text-xs md:text-sm uppercase tracking-wide text-yellow-700">
+            Diproses
+        </h3>
+        <p class="text-2xl md:text-3xl font-bold mt-2">
             <?= $diproses; ?>
         </p>
     </div>
 
-    <div class="bg-green-100 p-6 rounded-xl shadow">
-        <h3 class="text-green-700">Diterima</h3>
-        <p class="text-3xl font-bold mt-2">
+    <div class="bg-green-100 p-4 md:p-6 rounded-xl shadow">
+        <h3 class="text-xs md:text-sm uppercase tracking-wide text-green-700">
+            Diterima
+        </h3>
+        <p class="text-2xl md:text-3xl font-bold mt-2">
             <?= $diterima; ?>
         </p>
     </div>
 
-    <div class="bg-red-100 p-6 rounded-xl shadow">
-        <h3 class="text-red-700">Ditolak</h3>
-        <p class="text-3xl font-bold mt-2">
+    <div class="bg-red-100 p-4 md:p-6 rounded-xl shadow">
+        <h3 class="text-xs md:text-sm uppercase tracking-wide text-red-700">
+            Ditolak
+        </h3>
+        <p class="text-2xl md:text-3xl font-bold mt-2">
             <?= $ditolak; ?>
         </p>
     </div>
@@ -53,7 +61,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
 
 
-    <div class="bg-white rounded-xl shadow p-6">
+    <div class="bg-white rounded-xl shadow p-4 md:p-6">
 
         <div class="flex justify-between items-center mb-4">
 
@@ -70,7 +78,7 @@
     </div>
 
 
-    <div class="bg-white rounded-xl shadow p-6">
+    <div class="bg-white rounded-xl shadow p-4 md:p-6">
 
         <div class="flex justify-between items-center mb-4">
 
@@ -80,7 +88,7 @@
 
         </div>
 
-        <div class="h-64">
+        <div class="h-56 md:h-64">
             <canvas id="barChart"></canvas>
         </div>
 
@@ -91,30 +99,30 @@
 
 <div class="bg-white rounded-xl shadow mt-8">
 
-    <div class="flex justify-between items-center p-6 border-b">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 p-4 md:p-6 border-b">
 
         <h2 class="text-xl font-semibold">
             Pendaftar Terbaru
         </h2>
 
         <a href="<?= base_url('/admin/keseluruhan-data-pendaftaran-ku12') ?>"
-            class="bg-[#243B6B] text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition">
+            class="bg-[#243B6B] text-white px-4 py-2 rounded-lg hover:bg-slate-800 text-center">
             Lihat Semua
         </a>
 
     </div>
 
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto rounded-b-xl">
 
-        <table class="w-full">
+        <table class="min-w-[650px] w-full">
 
             <thead class="bg-gray-50">
 
                 <tr>
-                    <th class="text-left p-4">Nama</th>
-                    <th class="text-left p-4">NIM</th>
-                    <th class="text-left p-4">Posisi</th>
-                    <th class="text-left p-4">Status</th>
+                    <th class="text-left p-4 whitespace-nowrap">Nama</th>
+                    <th class="text-left p-4 whitespace-nowrap">NIM</th>
+                    <th class="text-left p-4 whitespace-nowrap">Posisi</th>
+                    <th class="text-left p-4 whitespace-nowrap">Status</th>
                 </tr>
 
             </thead>
@@ -125,15 +133,15 @@
 
                     <tr class="border-t hover:bg-gray-50">
 
-                        <td class="p-4">
+                        <td class="p-4 whitespace-nowrap">
                             <?= $row['nama_lengkap']; ?>
                         </td>
 
-                        <td class="p-4">
+                        <td class="p-4 whitespace-nowrap">
                             <?= $row['nim']; ?>
                         </td>
 
-                        <td class="p-4">
+                        <td class="p-4 whitespace-nowrap">
                             <?= $row['nama_posisi']; ?>
                         </td>
 

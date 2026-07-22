@@ -12,7 +12,9 @@ class PengaturanModel extends Model
         'captcha_site_key',
         'captcha_secret_key',
         'wablas_token',
-        'wablas_secret'
+        'wablas_secret',
+        'captcha_status',
+        'wablas_status'
     ];
 
     protected $useTimestamps = false;

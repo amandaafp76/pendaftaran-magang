@@ -21,31 +21,96 @@
 
     <nav class="bg-[#243B6B] shadow-lg">
 
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="max-w-6xl mx-auto px-4 py-4">
 
-            <h1 class="text-2xl font-bold text-white">
-                SIPMAG
-            </h1>
+            <div class="flex items-center justify-between md:justify-between">
 
-            <div class="flex items-center gap-6">
+                <h1 class="text-2xl font-bold text-white">
+                    SIPMAG
+                </h1>
 
-                <a href="/pendaftar/dashboard-pendaftar-ku12"
-                    class="text-white font-semibold">
-                    Dashboard
-                </a>
+                <button
+                    id="menuButton"
+                    class="md:hidden text-white">
 
-                <a href="/cek-status-pendaftaran-magang-ku12"
-                    class="text-blue-100 hover:text-white">
-                    Status Pendaftaran
-                </a>
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        class="w-7 h-7"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor">
 
-                <a href="/logout-magang-aja12"
-                    class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-600">
-                    Logout
-                </a>
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
 
+                    </svg>
+
+                </button>
+
+                <div class="hidden md:flex items-center gap-6">
+
+                    <a href="/pendaftar/dashboard-pendaftar-ku12"
+                        class="text-white font-semibold hover:text-blue-200 transition">
+                        Dashboard
+                    </a>
+
+                    <a href="/cek-status-pendaftaran-magang-ku12"
+                        class="text-blue-100 hover:text-white transition">
+                        Status Pnedaftaran
+                    </a>
+
+                    <a href="/logout-magang-aja12"
+                        class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                        Logout
+                    </a>
+
+                </div>
             </div>
 
+            <div
+                id="menu"
+                class="hidden fixed inset-0 bg-black/40 z-50 md:hidden">
+
+                <div
+                    id="sidebar"
+                    class="bg-white w-72 h-full shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out">
+
+                    <div class="flex items-center justify-between px-6 py-5 border-b">
+
+                        <h2 class="text-xl font-bold text-[#243B6B]">
+                            SIPMAG
+                        </h2>
+
+                        <button id="closeMenu"
+                            class="text-3xl text-gray-700">
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <div class="flex flex-col mt-3">
+
+                        <a href="/pendaftar/dashboard-pendaftar-ku12"
+                            class="mx-3 px-4 py-3 rounded-lg text-gray-700 font-semibold transition-all duration-200 hover:bg-blue-50 hover:text-[#243B6B]">
+                            Dashboard
+                        </a>
+
+                        <a href="/cek-status-pendaftaran-magang-ku12"
+                            class="mx-3 px-4 py-3 rounded-lg text-gray-700 transition-all duration-200 hover:bg-blue-50 hover:text-[#243B6B]">
+                            Status Pendaftaran
+                        </a>
+
+                        <a href="/logout-magang-aja12"
+                            class="mx-3 px-4 py-3 rounded-lg text-red-600 font-semibold transition-all duration-200 hover:bg-red-50 hover:text-red-700">
+                            Logout
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
         </div>
 
     </nav>
@@ -57,7 +122,7 @@
         <div class="bg-[#243B6B] rounded-3xl shadow-xl p-8 text-white">
 
             <p class="text-blue-100">
-                Dashboard Pendaftar
+                Dashboard Pendaftaran
             </p>
 
             <h2 class="text-3xl font-bold mt-2">
@@ -128,7 +193,7 @@
                     </p>
 
                     <p class="text-yellow-600 mt-1">
-                        Data Anda sedang diverifikasi oleh admin
+                        Data anda sedang diverifikasi oleh Admin
                     </p>
                 </div>
 
@@ -223,7 +288,39 @@
 
     </div>
 
-    </div>
+    <script>
+        const menuButton = document.getElementById('menuButton');
+        const menu = document.getElementById('menu');
+        const sidebar = document.getElementById('sidebar');
+        const closeMenu = document.getElementById('closeMenu');
+
+        menuButton.addEventListener('click', () => {
+            menu.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+
+            sidebar.classList.remove('-translate-x-full');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+
+            setTimeout(() => {
+                menu.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        });
+
+        menu.addEventListener('click', (e) => {
+            if (e.target === menu) {
+                sidebar.classList.add('-translate-x-full');
+
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }, 300);
+            }
+        });
+    </script>
 
 </body>
 

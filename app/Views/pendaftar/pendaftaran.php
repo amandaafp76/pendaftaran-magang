@@ -13,10 +13,15 @@
     <title>Pendaftaran Magang</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        async defer>
-    </script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <?php if (!empty($siteKey)): ?>
+        <script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            async
+            defer>
+        </script>
+    <?php endif; ?>
 </head>
 
 <body class="bg-slate-100 py-10">
@@ -87,6 +92,7 @@
 
                         <input type="email"
                             name="email"
+                            placeholder="Masukkan email"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
 
@@ -98,10 +104,29 @@
                             Password
                         </label>
 
-                        <input type="password"
-                            name="password"
-                            required
-                            class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
+                        <div class="relative">
+
+                            <input type="password"
+                                name="password"
+                                id="password"
+                                placeholder="Masukkan password"
+                                required
+                                class="w-full border border-slate-300 rounded-xl px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="absolute inset-y-0 right-0 flex items-center px-4 text-gray-500 hover:text-[#243B6B]">
+
+                                <i
+                                    id="passwordIcon"
+                                    data-feather="eye-off"
+                                    class="w-5 h-5">
+                                </i>
+
+                            </button>
+
+                        </div>
 
                     </div>
 
@@ -126,6 +151,7 @@
 
                         <input type="text"
                             name="nim"
+                            placeholder="Masukkan nim"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
 
@@ -139,6 +165,7 @@
 
                         <input type="text"
                             name="nama_lengkap"
+                            placeholder="Masukkan nama lengkap"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
 
@@ -180,6 +207,7 @@
 
                         <input type="text"
                             name="tempat_lahir"
+                            placeholder="Masukkan tempat lahir"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
 
@@ -193,6 +221,7 @@
 
                         <input type="date"
                             name="tanggal_lahir"
+                            placeholder="Masukkan tanggal lahir"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
 
@@ -206,6 +235,7 @@
 
                         <input type="text"
                             name="prodi"
+                            placeholder="Contoh: Teknologi Informasi"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
 
@@ -219,6 +249,7 @@
 
                         <input type="number"
                             name="semester"
+                            placeholder="Contoh: 4"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
 
@@ -232,6 +263,7 @@
 
                         <input type="text"
                             name="no_hp"
+                            placeholder="Contoh: 08xxxx"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]">
 
@@ -245,6 +277,7 @@
 
                         <textarea
                             name="alamat"
+                            placeholder="Masukkan alamat lengkap"
                             rows="4"
                             required
                             class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B] focus:border-[#243B6B]"></textarea>
@@ -337,11 +370,54 @@
                     Daftar Magang
                 </button>
 
+                <div class="text-center mt-6 text-sm text-slate-500">
+
+                    <a href="/"
+                        class="font-semibold text-slate-900 hover:underline">
+                        Kembali ke Beranda
+                    </a>
+
+                </div>
+
             </div>
 
         </form>
 
     </div>
+
+    <script>
+        feather.replace();
+    </script>
+
+    <script>
+        feather.replace();
+
+        const togglePassword = document.getElementById('togglePassword');
+        const password = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function() {
+
+                if (password.type === 'password') {
+
+                    password.type = 'text';
+
+                    togglePassword.innerHTML =
+                        '<i data-feather="eye" class="w-5 h-5"></i>';
+
+                } else {
+
+                    password.type = 'password';
+
+                    togglePassword.innerHTML =
+                        '<i data-feather="eye-off" class="w-5 h-5"></i>';
+
+                }
+
+                feather.replace();
+            }
+
+        );
+    </script>
 
 </body>
 

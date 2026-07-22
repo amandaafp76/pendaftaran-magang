@@ -52,7 +52,11 @@ class Pendaftaran extends BaseController
 
             'posisiMagang' => $posisiMagang,
 
-            'siteKey' => $pengaturan['captcha_site_key']
+            'siteKey' => $pengaturan['captcha_status'] == 'Aktif'
+                ? $pengaturan['captcha_site_key']
+                : null,
+
+            'captchaStatus' => $pengaturan['captcha_status']
 
         ]);
     }
@@ -66,38 +70,39 @@ class Pendaftaran extends BaseController
         $pengaturan = $pengaturanModel->first();
 
 
-        $token = $this->request->getPost('cf-turnstile-response');
+        if ($pengaturan['captcha_status'] == 'Aktif') {
 
-        if (!$token) {
+            $token = $this->request->getPost('cf-turnstile-response');
 
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Silahkan isi captcha terlebih dahulu');
-        }
+            if (!$token) {
 
-        $response = service('curlrequest')->post(
-            'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-            [
-                'form_params' => [
-                    'secret' => $pengaturan['captcha_secret_key'],
-                    'response' => $token,
-                    'remoteip' => $this->request->getIPAddress()
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Silahkan isi captcha terlebih dahulu');
+            }
+
+            $response = service('curlrequest')->post(
+                'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+                [
+                    'form_params' => [
+                        'secret'   => $pengaturan['captcha_secret_key'],
+                        'response' => $token,
+                        'remoteip' => $this->request->getIPAddress()
+                    ]
                 ]
-            ]
-        );
+            );
 
+            $result = json_decode(
+                $response->getBody(),
+                true
+            );
 
-        $result = json_decode(
-            $response->getBody(),
-            true
-        );
+            if (!$result['success']) {
 
-
-        if (!$result['success']) {
-
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Captcha tidak valid');
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Captcha tidak valid');
+            }
         }
 
 
@@ -167,26 +172,35 @@ class Pendaftaran extends BaseController
             ]);
         }
 
-        $this->kirimWhatsapp(
-            $this->request->getPost('no_hp'),
-            $this->request->getPost('nama_lengkap')
-        );
+        if ($pengaturan['wablas_status'] == 'Aktif') {
+
+            $hasil = $this->kirimWhatsapp(
+                $this->request->getPost('no_hp'),
+                $this->request->getPost('nama_lengkap')
+            );
+
+            if (!$hasil) {
+                log_message('error', 'Pengiriman WhatsApp gagal');
+            }
+        }
 
         return redirect()->to('/login-magang-dulu12')
             ->with(
                 'success',
-                'Pendaftaran berhasil, silakan cek WhatsApp.'
+                'Pendaftaran berhasil, silakan login untuk melihat status pendaftaran.'
             );
     }
 
     private function kirimWhatsapp($nomor, $nama)
     {
-        $nomor = preg_replace('/^0/', '62', $nomor);
+        try {
+            $nomor = preg_replace('/\D/', '', $nomor);
+            $nomor = preg_replace('/^0/', '62', $nomor);
 
-        $pengaturanModel = new PengaturanModel();
-        $pengaturan = $pengaturanModel->first();
+            $pengaturanModel = new PengaturanModel();
+            $pengaturan = $pengaturanModel->first();
 
-        $pesan = "
+            $pesan = "
 Halo $nama,
 
 Terima kasih telah melakukan pendaftaran magang melalui Sistem Informasi Pendaftaran Magang (SIPMAG).
@@ -206,26 +220,44 @@ Hormat kami,
 Admin SIPMAG
 ";
 
-        $response = service('curlrequest')->post(
-            'https://smg.wablas.com/api/send-message',
-            [
-                'headers' => [
-                    'Authorization' =>
-                    $pengaturan['wablas_token'] . '.' .
-                        $pengaturan['wablas_secret']
-                ],
+            $response = service('curlrequest')->post(
+                'https://smg.wablas.com/api/send-message',
+                [
+                    'headers' => [
+                        'Authorization' =>
+                        $pengaturan['wablas_token'] . '.' .
+                            $pengaturan['wablas_secret']
+                    ],
 
-                'form_params' => [
-                    'phone' => $nomor,
-                    'message' => $pesan,
+                    'form_params' => [
+                        'phone' => $nomor,
+                        'message' => $pesan,
+                    ]
                 ]
-            ]
-        );
+            );
 
-        return json_decode(
-            $response->getBody(),
-            true
-        );
+            $result = json_decode(
+                $response->getBody(),
+                true
+            );
+
+            if (
+                isset($result['status']) &&
+                $result['status'] == true
+            ) {
+                return true;
+            }
+
+            return false;
+        } catch (\Throwable $e) {
+
+            log_message(
+                'error',
+                'Gagal mengirim WhatsApp: ' . $e->getMessage()
+            );
+
+            return false;
+        }
     }
 
     public function status()

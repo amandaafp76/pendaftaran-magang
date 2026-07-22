@@ -55,7 +55,11 @@ class Pengaturan extends BaseController
                 $this->request->getPost('wablas_secret');
         }
 
+        $data['captcha_status']
+            = $this->request->getPost('captcha_status') ?? 'Aktif';
 
+        $data['wablas_status']
+            = $this->request->getPost('wablas_status') ?? 'Aktif';
 
         if ($pengaturan) {
 

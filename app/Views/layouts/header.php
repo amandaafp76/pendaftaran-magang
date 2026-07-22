@@ -1,61 +1,96 @@
 <header
     id="header"
-    class="fixed top-0 left-64 right-0 bg-white shadow px-6 py-4 flex items-center z-40 transition-all duration-300">
-    <div class="flex items-center gap-4">
+    class="sticky top-0 bg-white shadow px-4 md:px-6 py-3 md:py-4 flex items-center z-30">
 
-        <button id="toggleSidebar"
-            class="p-2 rounded-lg hover:bg-gray-100">
+    <button
+        id="toggleSidebar"
+        class="p-2 rounded-lg hover:bg-gray-100 flex-shrink-0">
 
-            <svg xmlns="http://www.w3.org/2000/svg"
-                class="w-6 h-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg"
+            class="w-6 h-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor">
 
-                <path stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M4 6h16M4 12h16M4 18h16" />
+            <path stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
 
-            </svg>
+        </svg>
 
-        </button>
+    </button>
 
-        <h1 class="text-2xl font-bold">
-            Sistem Pendaftaran Magang
-        </h1>
-
-    </div>
+    <h1 class="ml-3 text-lg md:text-2xl font-bold truncate">
+        Sistem Pendaftaran Magang
+    </h1>
 
 </header>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener("DOMContentLoaded", () => {
 
-        const sidebar = document.getElementById('sidebar');
-        const content = document.getElementById('content');
-        const header = document.getElementById('header');
-        const btn = document.getElementById('toggleSidebar');
+        const sidebar = document.getElementById("sidebar");
+        const wrapper = document.getElementById("wrapper");
+        const overlay = document.getElementById("overlay");
+        const btn = document.getElementById("toggleSidebar");
 
-        btn.addEventListener('click', function() {
+        function isMobile() {
+            return window.innerWidth < 768;
+        }
 
-            sidebar.classList.toggle('-translate-x-full');
+        btn.addEventListener("click", () => {
 
-            if (sidebar.classList.contains('-translate-x-full')) {
+            if (isMobile()) {
 
-                content.classList.remove('ml-64');
-                content.classList.add('ml-0');
-
-                header.classList.remove('left-64');
-                header.classList.add('left-0');
+                sidebar.classList.toggle("-translate-x-full");
+                overlay.classList.toggle("hidden");
 
             } else {
 
-                content.classList.remove('ml-0');
-                content.classList.add('ml-64');
+                if (sidebar.classList.contains("-translate-x-full")) {
 
-                header.classList.remove('left-0');
-                header.classList.add('left-64');
+                    sidebar.classList.remove("-translate-x-full");
+
+                    wrapper.classList.remove("md:ml-0");
+                    wrapper.classList.add("md:ml-64");
+
+                } else {
+
+                    sidebar.classList.add("-translate-x-full");
+
+                    wrapper.classList.remove("md:ml-64");
+                    wrapper.classList.add("md:ml-0");
+
+                }
+
+            }
+
+        });
+
+        overlay.addEventListener("click", () => {
+
+            sidebar.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+
+        });
+
+        window.addEventListener("resize", () => {
+
+            if (!isMobile()) {
+
+                overlay.classList.add("hidden");
+
+                sidebar.classList.remove("-translate-x-full");
+
+                wrapper.classList.remove("md:ml-0");
+                wrapper.classList.add("md:ml-64");
+
+            } else {
+
+                overlay.classList.add("hidden");
+
+                sidebar.classList.add("-translate-x-full");
 
             }
 

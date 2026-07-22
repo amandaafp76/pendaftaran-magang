@@ -21,26 +21,29 @@
 
         <form method="GET" class="mt-4">
 
-            <div class="flex gap-3">
+            <div class="flex flex-col md:flex-row gap-3">
 
                 <input
                     type="text"
                     name="keyword"
                     value="<?= esc($_GET['keyword'] ?? '') ?>"
                     placeholder="Cari berdasarkan nama..."
-                    class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#243B6B]">
+                    class="w-full md:flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#243B6B]">
 
-                <button
-                    type="submit"
-                    class="bg-[#243B6B] text-white px-5 py-2 rounded-lg hover:bg-slate-800">
-                    Cari
-                </button>
+                <div class="flex gap-3">
 
-                <a href="/admin/export-excel-pendaftaran"
-                    class="bg-white text-[#243B6B] font-bold px-6 py-3 rounded-xl border border-[#243B6B] hover:bg-slate-800 hover:text-white transition">
-                    Download Excel
-                </a>
+                    <button
+                        type="submit"
+                        class="flex-1 md:flex-none bg-[#243B6B] text-white px-5 py-3 rounded-lg hover:bg-slate-800">
+                        Cari
+                    </button>
 
+                    <a href="/admin/export-excel-pendaftaran"
+                        class="flex-1 md:flex-none text-center bg-white text-[#243B6B] font-bold px-5 py-3 rounded-xl border border-[#243B6B] hover:bg-slate-800 hover:text-white transition">
+                        Download Excel
+                    </a>
+
+                </div>
 
             </div>
 

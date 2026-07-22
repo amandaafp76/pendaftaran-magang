@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
         <?= $title ?? 'Sistem Magang'; ?>
@@ -13,22 +14,22 @@
 
 <body class="bg-gray-100">
 
-    <div class="flex">
+    <?= $this->include('layouts/sidebar'); ?>
 
-        <?= $this->include('layouts/sidebar'); ?>
+    <div id="overlay"
+        class="fixed inset-0 bg-black/50 hidden z-40 md:hidden"></div>
 
-        <div id="content"
-            class="flex-1 flex flex-col min-h-screen ml-64 transition-all duration-300">
+    <div
+        id="wrapper"
+        class="flex-1 min-h-screen transition-all duration-300 md:ml-64">
 
-            <?= $this->include('layouts/header'); ?>
+        <?= $this->include('layouts/header'); ?>
 
-            <main class="p-6 mt-20">
-                <?= $this->renderSection('content'); ?>
-            </main>
+        <main class="p-4 md:p-6">
+            <?= $this->renderSection('content'); ?>
+        </main>
 
-            <?= $this->include('layouts/footer'); ?>
-
-        </div>
+        <?= $this->include('layouts/footer'); ?>
 
     </div>
 

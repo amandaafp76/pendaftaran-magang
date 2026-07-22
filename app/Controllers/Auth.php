@@ -24,7 +24,12 @@ class Auth extends BaseController
 
         return view('auth/login', [
             'loginType' => 'pendaftar',
-            'siteKey' => $pengaturan['captcha_site_key']
+
+            'siteKey' => $pengaturan['captcha_status'] == 'Aktif'
+                ? $pengaturan['captcha_site_key']
+                : null,
+
+            'captchaStatus' => $pengaturan['captcha_status']
         ]);
     }
 
@@ -36,29 +41,34 @@ class Auth extends BaseController
 
         $pengaturan = $pengaturanModel->first();
 
-        $secretKey = $pengaturan['captcha_secret_key'];
+        if ($pengaturan['captcha_status'] == 'Aktif') {
 
-        $token = $this->request->getPost('cf-turnstile-response');
+            $token = $this->request->getPost('cf-turnstile-response');
 
-        $response = service('curlrequest')->post(
-            'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-            [
-                'form_params' => [
-                    'secret' => $secretKey,
-                    'response' => $token,
-                    'remoteip' => $this->request->getIPAddress()
+            if (!$token) {
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Silakan isi captcha terlebih dahulu');
+            }
+
+            $response = service('curlrequest')->post(
+                'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+                [
+                    'form_params' => [
+                        'secret'   => $pengaturan['captcha_secret_key'],
+                        'response' => $token,
+                        'remoteip' => $this->request->getIPAddress()
+                    ]
                 ]
-            ]
-        );
-        $result = json_decode(
-            $response->getBody(),
-            true
-        );
-        if (!$result['success']) {
+            );
 
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Captcha tidak valid');
+            $result = json_decode($response->getBody(), true);
+
+            if (!$result['success']) {
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Captcha tidak valid');
+            }
         }
 
         $email = $this->request->getPost('email');
@@ -104,7 +114,12 @@ class Auth extends BaseController
 
         return view('auth/login', [
             'loginType' => 'admin',
-            'siteKey' => $pengaturan['captcha_site_key']
+
+            'siteKey' => $pengaturan['captcha_status'] == 'Aktif'
+                ? $pengaturan['captcha_site_key']
+                : null,
+
+            'captchaStatus' => $pengaturan['captcha_status']
         ]);
     }
 
@@ -116,34 +131,34 @@ class Auth extends BaseController
 
         $pengaturan = $pengaturanModel->first();
 
-        $secretKey = $pengaturan['captcha_secret_key'];
+        if ($pengaturan['captcha_status'] == 'Aktif') {
 
-        $token = $this->request->getPost('cf-turnstile-response');
+            $token = $this->request->getPost('cf-turnstile-response');
 
+            if (!$token) {
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Silakan isi captcha terlebih dahulu');
+            }
 
-        $response = service('curlrequest')->post(
-            'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-            [
-                'form_params' => [
-                    'secret' => $secretKey,
-                    'response' => $token,
-                    'remoteip' => $this->request->getIPAddress()
+            $response = service('curlrequest')->post(
+                'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+                [
+                    'form_params' => [
+                        'secret'   => $pengaturan['captcha_secret_key'],
+                        'response' => $token,
+                        'remoteip' => $this->request->getIPAddress()
+                    ]
                 ]
-            ]
-        );
+            );
 
+            $result = json_decode($response->getBody(), true);
 
-        $result = json_decode(
-            $response->getBody(),
-            true
-        );
-
-
-        if (!$result['success']) {
-
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Captcha tidak valid');
+            if (!$result['success']) {
+                return redirect()->back()
+                    ->withInput()
+                    ->with('error', 'Captcha tidak valid');
+            }
         }
 
 

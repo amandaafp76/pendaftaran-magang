@@ -1,6 +1,6 @@
 {
-    "name": "codeigniter4/appstarter",
-    "description": "CodeIgniter4 starter app",
+    "name": "amanda/project-pendaftaran-magang",
+    "description": "Sistem informasi Pendaftaran Magang berbasis CodeIgniter 4 yang mendukung proses pendaftaran magang secara online, manajemen data pendaftar, verifikasi admin, integrasi Cloudflare Turnstile, Wablas WhatsApp API, dan ekspor data PDF.",
     "license": "MIT",
     "type": "project",
     "homepage": "https://codeigniter.com",

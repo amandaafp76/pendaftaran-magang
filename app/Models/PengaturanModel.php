@@ -19,8 +19,14 @@ class PengaturanModel extends Model
 
     protected $useTimestamps = false;
 
+    private $key;
 
-    private $key = 'sipmag-rahasia-key-2026';
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->key = env('encryption.key');
+    }
 
 
     private function encryptData($data)
